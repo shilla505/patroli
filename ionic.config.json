@@ -1,0 +1,7 @@
+{
+  "name": "patroli",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

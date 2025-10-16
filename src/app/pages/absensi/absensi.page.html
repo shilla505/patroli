@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Absensi Mobile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" style="display:flex; justify-content:center; background:#f2f2f2;">
+  <ion-card style="max-width: 400px; width:100%; border-radius:16px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">Live Kamera</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content class="ion-text-center">
+
+      <!-- Video live preview full width -->
+      <video id="video" autoplay style="width:100%; border-radius:12px; margin-bottom:12px;"></video>
+
+      <!-- Tombol aksi -->
+      <ion-button expand="block" color="primary" fill="solid" style="margin-bottom:10px;" (click)="startCamera()">
+        <ion-icon name="camera-outline" slot="start"></ion-icon>
+        Mulai Kamera
+      </ion-button>
+
+      <ion-button expand="block" color="secondary" fill="solid" style="margin-bottom:10px;" (click)="capturePhoto()">
+        <ion-icon name="camera-reverse-outline" slot="start"></ion-icon>
+        Ambil Foto
+      </ion-button>
+
+      <ion-button expand="block" color="success" fill="solid" style="margin-bottom:10px;" (click)="simpanAbsensi()">
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Simpan Absensi
+      </ion-button>
+
+      <ion-button expand="block" color="medium" fill="outline" style="margin-bottom:10px;" (click)="stopCamera()">
+        <ion-icon name="stop-circle-outline" slot="start"></ion-icon>
+        Matikan Kamera
+      </ion-button>
+
+      <!-- Preview foto -->
+      <div *ngIf="photo" class="ion-text-center ion-margin-top">
+        <p style="font-weight:600; margin-bottom:6px;">Preview Foto:</p>
+        <img [src]="photo" alt="Foto Absensi" style="width:100%; border-radius:12px; margin-bottom:5px;" />
+        <p style="font-size:14px; color:gray;">Waktu: {{ waktuAbsensi }}</p>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+</ion-content>
